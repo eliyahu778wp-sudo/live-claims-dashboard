@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Claims Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #1f2937;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 12px;
+      margin-top: 16px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Live Claims Dashboard</h1>
+  <p>Status: Connected to Vercel backend</p>
+
+  <button onclick="loadClaims()">Load Claims</button>
+
+  <pre id="output">Click "Load Claims" to test the API…</pre>
+
+  <script>
+    async function loadClaims() {
+      const output = document.getElementById("output");
+      output.textContent = "Loading…";
+
+      try {
+        const res = await fetch("/api/claims");
+        const data = await res.json();
+        output.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        output.textContent = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
