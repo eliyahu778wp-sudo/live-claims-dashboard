@@ -1,2 +1,5 @@
-# live-claims-dashboard
-Live claims processing dashboard
+live-claims-dashboard/
+│
+├─ index.html
+├─ api/
+│   └─ claims.js
